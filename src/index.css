@@ -1,0 +1,258 @@
+﻿@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* Main Background */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #f8fafc;
+}
+
+html.dark body {
+  background: linear-gradient(to bottom, #000000 0%, #020617 30%, #090c13 100%);
+}
+
+/* Glass Effect - Much better in dark mode */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(28px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45);
+}
+
+/* ====================== CALENDAR CELLS ====================== */
+.date-cell {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.date-cell:hover {
+  transform: scale(1.12) translateY(-4px);
+  z-index: 20;
+}
+
+.dark .date-cell:hover {
+  box-shadow: 0 15px 35px rgba(168, 85, 247, 0.3);
+}
+
+/* Selected Range - Full Gradient */
+.selected-range {
+  background: linear-gradient(135deg, #aebcd0, #8ea2bc) !important;
+  color: white !important;
+  box-shadow: 0 10px 26px -6px rgb(71 85 105 / 0.35);
+  animation: softPop 0.5s ease forwards;
+}
+
+@keyframes softPop {
+  0% {
+    transform: scale(0.85);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Middle Range (lighter highlight) */
+.date-cell.in-range {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.25),
+    rgba(236, 72, 153, 0.25)
+  ) !important;
+  color: rgb(15 23 42) !important;
+}
+
+.dark .date-cell.in-range {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.35),
+    rgba(236, 72, 153, 0.35)
+  ) !important;
+  color: white !important;
+}
+
+/* Today Highlight */
+.today {
+  font-weight: 700;
+  position: relative;
+}
+
+.today::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2.5px solid #c084fc;
+  border-radius: 9999px;
+  animation: ringPulse 2s infinite;
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* Sunday Highlight */
+.date-cell.sunday:not(.selected-range) {
+  color: #f43f5e;
+}
+
+.dark .date-cell.sunday:not(.selected-range) {
+  color: #fb7185;
+}
+
+/* Smooth theme transition */
+* {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  transition: background-color 0.4s ease;
+}
+
+/* ====================== MAIN BACKGROUND ====================== */
+
+/* ====================== GLASSMORPHISM - Improved Backdrop ====================== */
+.glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 20px 40px -15px rgb(0 0 0 / 0.12);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.78); /* Better dark glass */
+  backdrop-filter: blur(28px);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  box-shadow: 0 20px 40px -15px rgb(0 0 0 / 0.45);
+}
+
+/* ====================== CALENDAR CELLS (No color change to your cells) ====================== */
+.date-cell {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.date-cell:hover {
+  transform: scale(1.12) translateY(-4px);
+  z-index: 20;
+}
+
+/* Selected Range - Softer & Premium */
+.selected-range {
+  background: linear-gradient(135deg, #aebcd0, #8ea2bc) !important;
+  color: white !important;
+  box-shadow: 0 10px 26px -6px rgb(71 85 105 / 0.35);
+  animation: softPop 0.5s ease forwards;
+}
+
+@keyframes softPop {
+  0% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Middle Range - Very soft tint */
+.date-cell.in-range {
+  background: linear-gradient(135deg, #e0bbff30, #f9a8d430) !important;
+  color: #4c1d95 !important;
+}
+
+.dark .date-cell.in-range {
+  background: linear-gradient(135deg, #c4b5fd30, #f472b630) !important;
+  color: #e0e7ff !important;
+}
+@keyframes softPop {
+  0% {
+    transform: scale(0.85);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Middle range highlight (soft, non-intrusive) */
+.date-cell.in-range {
+  background: rgba(168, 85, 247, 0.18) !important;
+}
+
+.dark .date-cell.in-range {
+  background: rgba(168, 85, 247, 0.25) !important;
+}
+
+/* Today Highlight */
+.today {
+  font-weight: 700;
+  position: relative;
+}
+
+.today::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2.5px solid #c084fc;
+  border-radius: 9999px;
+  animation: ringPulse 2s infinite;
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* Sunday */
+.date-cell.sunday:not(.selected-range) {
+  color: #f43f5e;
+}
+
+.dark .date-cell.sunday:not(.selected-range) {
+  color: #fb7185;
+}
+
+/* Smooth transitions */
+* {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
