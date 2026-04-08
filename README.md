@@ -1,66 +1,70 @@
 # 🌈 VibeCal – Plan Your Time with a Vibe
 
-VibeCal is a beautifully crafted, mood-driven calendar web app that transforms everyday scheduling into an engaging and aesthetic experience.
-It combines smooth animations, dynamic themes, and intuitive interactions to make planning feel **alive, personal, and visually delightful** ✨
+🔗 **Live Demo:** https://vibecal-roan.vercel.app/
+
+VibeCal is a modern, mood-driven calendar web application that transforms everyday planning into an engaging and visually rich experience.
+It combines smooth animations, dynamic monthly themes, and intuitive interactions to make scheduling feel **alive, aesthetic, and interactive** ✨
 
 ---
 
 ## 🎯 Overview
 
-Unlike traditional calendars, **VibeCal focuses on experience**.
-Each month carries its own vibe, and users can interact with dates seamlessly while maintaining a clean, modern UI.
+Traditional calendars focus only on functionality.
+**VibeCal enhances that experience** by blending productivity with design, motion, and visual storytelling.
+
+Each month presents a unique vibe through imagery and UI, making planning more expressive and enjoyable.
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
 ### 📅 Interactive Calendar
 
-- Navigate smoothly between months
-- Clean wall-calendar inspired layout
-- Fully responsive (desktop + mobile)
+* Smooth month-to-month navigation
+* Wall-calendar inspired layout
+* Fully responsive across devices
 
 ### 🔄 Smart Date Range Selection
 
-- Select start and end dates effortlessly
-- Visual highlighting for selected range
-- Clear indication of start, end, and in-between days
+* Select start and end dates seamlessly
+* Clear visual indicators for selected range
+* Highlighted range for better clarity
 
 ### 📝 Notes System
 
-- Add notes for a specific date or date range
-- Edit and delete notes easily
-- Persistent storage using localStorage
+* Add notes to a specific date or range
+* Edit and delete notes easily
+* Persistent storage using localStorage
 
 ### 🎨 Dynamic Monthly Vibes
 
-- Each month displays a unique hero background
-- UI adapts visually to match the selected month
-- Creates a mood-based planning experience
+* Unique hero image for each month
+* Visual consistency across calendar and notes panel
+* Enhances user experience with mood-based UI
 
 ### 🌙 Light & Dark Mode
 
-- Smooth theme switching
-- Carefully designed dark mode with depth and contrast
-- User preference saved automatically
+* Smooth theme switching
+* Carefully designed dark mode with depth and contrast
+* User preference saved automatically
 
-### 🎬 Smooth Animations (Framer Motion)
+### 🎬 Smooth Animations
 
-- Page load animations
-- Calendar transitions between months
-- Hover and tap micro-interactions
-- Animated note interactions
+* Month transition animations
+* Hover and tap micro-interactions
+* Animated notes panel
+* Subtle background motion for a premium feel
 
 ---
 
 ## 🛠️ Tech Stack
 
-- ⚛️ React 19
-- ⚡ Vite
-- 🎨 Tailwind CSS
-- 🎬 Framer Motion
-- 📅 date-fns
-- 🎯 lucide-react
+* ⚛️ React 19
+* ⚡ Vite
+* 🎨 Tailwind CSS
+* 🎬 Framer Motion
+* 📅 date-fns
+* 🎯 lucide-react
 
 ---
 
@@ -84,7 +88,7 @@ npm run dev
 npm run build
 ```
 
-### 4️⃣ Preview build
+### 4️⃣ Preview production build
 
 ```bash
 npm run preview
@@ -92,64 +96,75 @@ npm run preview
 
 ---
 
+## 🌐 Deployment (Vercel)
+
+1. Push your project to GitHub
+2. Go to https://vercel.com and sign in
+3. Click **Add New → Project**
+4. Import your repository
+5. Use the following settings:
+
+   * Framework: `Vite`
+   * Build Command: `npm run build`
+   * Output Directory: `dist`
+6. Click **Deploy**
+
+✔ Every push to `main` will automatically redeploy your app
+
+---
+
 ## 📁 Project Structure
 
-```
+```text
 src/
- ├── components/
- │   ├── Header.jsx        # Navigation + Theme toggle
- │   ├── Hero.jsx          # Monthly visual banner
- │   ├── CalendarGrid.jsx  # Calendar layout
- │   ├── DateCell.jsx      # Individual date UI & interactions
- │   ├── NotesPanel.jsx    # Notes system
- │
- ├── hooks/
- │   └── useLocalStorage.js # Persistent state handling
+├── components/
+│   ├── Header.jsx        # Header + Theme Toggle
+│   ├── Hero.jsx          # Monthly Hero Section
+│   ├── CalendarGrid.jsx  # Calendar Layout
+│   ├── DateCell.jsx      # Individual Date UI & Animations
+│   ├── NotesPanel.jsx    # Notes Management
+│   └── ThemeToggle.jsx   # Dark/Light Toggle
+│
+├── hooks/
+│   └── useLocalStorage.js # Persistent State
+│
+├── App.jsx               # Main App Logic
+├── index.css             # Global Styles
+└── main.jsx              # Entry Point
 
 public/
- └── images/               # Month-based backgrounds
+└── images/               # Monthly Background Images
 ```
 
 ---
 
 ## 💡 Design Highlights
 
-- Glassmorphism UI with blur effects
-- Gradient-based selections and highlights
-- Smooth visual hierarchy between hero, calendar, and notes
-- Carefully tuned spacing and transitions for aesthetic balance
+* Glassmorphism UI with blur effects
+* Gradient-based selection and highlights
+* Smooth transitions and micro-interactions
+* Balanced spacing and visual hierarchy
+* Dark mode with improved contrast and depth
 
 ---
 
 ## 📌 Notes
 
-- Images are loaded dynamically from:
+* Images are dynamically loaded from:
 
   ```
   public/images/<month>.jpg
   ```
-
-- Notes and theme preferences are stored in **localStorage**
-- Fully frontend-focused (no backend required)
-
----
-
-## 🎥 Demo (To Be Added)
-
-👉 Add your Loom / YouTube link here
+* Notes and theme preferences are stored in **localStorage**
+* Fully frontend-based application (no backend required)
 
 ---
 
-## 🌐 Live Demo (Optional)
 
-👉 Deploy on Vercel / Netlify and add link here
-
----
-
-## 💙 Author
+## 👩‍💻 Author
 
 **Akshaya Somu**
-B.Tech CSE | Frontend Developer
+Frontend Developer
 
 ---
 
