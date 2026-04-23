@@ -256,3 +256,146 @@ body {
     color 0.35s ease,
     box-shadow 0.35s ease;
 }
+
+/* ====================== MONTH PAGE FLIP ====================== */
+.flip-book-stage {
+  position: relative;
+  display: grid;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+.flip-book-page {
+  grid-area: 1 / 1;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.18));
+}
+
+.dark .flip-book-page {
+  filter: drop-shadow(0 20px 30px rgba(2, 6, 23, 0.5));
+}
+
+.flip-book-stage[data-flipping="true"] .flip-book-page {
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.12));
+}
+
+.dark .flip-book-stage[data-flipping="true"] .flip-book-page {
+  filter: drop-shadow(0 10px 16px rgba(2, 6, 23, 0.28));
+}
+
+.flip-book-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    92deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(15, 23, 42, 0.12) 72%,
+    rgba(2, 6, 23, 0.22) 100%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.78;
+}
+
+.dark .flip-book-page::before {
+  background: linear-gradient(
+    95deg,
+    rgba(148, 163, 184, 0.15) 0%,
+    rgba(15, 23, 42, 0.06) 34%,
+    rgba(2, 6, 23, 0.24) 72%,
+    rgba(2, 6, 23, 0.46) 100%
+  );
+  opacity: 0.7;
+}
+
+.flip-book-stage[data-flipping="true"] .flip-book-page::before {
+  opacity: 0.5;
+}
+
+.calendar-page-surface {
+  transform: translateZ(1px);
+}
+
+.calendar-page-lighting {
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(
+      120% 80% at 8% 50%,
+      rgba(255, 255, 255, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.04) 28%,
+      rgba(15, 23, 42, 0.08) 64%,
+      rgba(15, 23, 42, 0.15) 100%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+.dark .calendar-page-lighting {
+  background:
+    radial-gradient(
+      130% 84% at 10% 45%,
+      rgba(148, 163, 184, 0.16),
+      transparent 64%
+    ),
+    linear-gradient(
+      92deg,
+      rgba(148, 163, 184, 0.08) 0%,
+      rgba(15, 23, 42, 0.04) 36%,
+      rgba(2, 6, 23, 0.22) 72%,
+      rgba(2, 6, 23, 0.35) 100%
+    );
+  opacity: 0.5;
+}
+
+.flip-book-stage[data-flipping="true"] .calendar-page-lighting {
+  opacity: 0.4;
+}
+
+.calendar-page-texture {
+  border-radius: 1.5rem;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.12) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(15, 23, 42, 0.06) 0.5px, transparent 0.5px);
+  background-size:
+    3px 3px,
+    5px 5px;
+  background-position:
+    0 0,
+    1px 1px;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}
+
+.dark .calendar-page-texture {
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.12) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(2, 6, 23, 0.22) 0.55px, transparent 0.55px);
+  opacity: 0.18;
+}
+
+.flip-book-stage[data-flipping="true"] .calendar-page-texture {
+  opacity: 0.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-book-page {
+    filter: none;
+  }
+
+  .flip-book-page::before,
+  .calendar-page-lighting,
+  .calendar-page-texture {
+    opacity: 0.12;
+  }
+}

@@ -15,7 +15,7 @@ export default function CalendarGrid({
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <div className="relative overflow-hidden rounded-3xl">
+    <div className="calendar-page-surface relative overflow-hidden rounded-3xl">
       {monthImageSrc && (
         <img
           src={monthImageSrc}
@@ -25,6 +25,8 @@ export default function CalendarGrid({
       )}
 
       <div className="absolute inset-0 bg-slate-950/18 dark:bg-slate-950/40" />
+      <div className="calendar-page-lighting absolute inset-0 pointer-events-none" />
+      <div className="calendar-page-texture absolute inset-0 pointer-events-none" />
 
       <div className="relative p-4 sm:p-6">
         <div className="grid grid-cols-7 gap-1 mb-4 text-center text-sm font-medium text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">

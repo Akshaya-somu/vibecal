@@ -81,7 +81,7 @@ export default function NotesPanel({
         : "No date selected";
 
   return (
-    <div className="glass relative isolate overflow-hidden rounded-3xl shadow-2xl p-6 md:p-8 sticky top-8 border border-white/25 dark:border-slate-700/40 bg-white/88 dark:bg-slate-900/65 text-slate-900 dark:text-slate-100">
+    <div className="glass relative isolate overflow-hidden rounded-3xl shadow-2xl p-6 md:p-8 sticky top-8 border border-white/25 dark:border-slate-700/40 bg-white/72 dark:bg-slate-900/50 text-slate-900 dark:text-slate-100">
       {monthImageSrc && (
         <img
           src={monthImageSrc}
@@ -90,7 +90,7 @@ export default function NotesPanel({
         />
       )}
 
-      <div className="absolute inset-0 bg-white/50 dark:bg-slate-950/68" />
+      <div className="absolute inset-0 bg-white/30 dark:bg-slate-950/52" />
 
       <div className="relative">
         <h3 className="text-2xl font-semibold text-slate-950 dark:text-white mb-1">
@@ -107,7 +107,7 @@ export default function NotesPanel({
               value={newNote}
               onChange={(e) => setNewNote(e.target.value)}
               placeholder="Write something beautiful for these dates..."
-              className="w-full h-28 p-4 rounded-2xl bg-white/88 dark:bg-slate-900/65 border border-slate-200/80 dark:border-slate-500/60 focus:outline-none focus:ring-2 focus:ring-sky-400 resize-y text-slate-950 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-200"
+              className="w-full h-28 p-4 rounded-2xl bg-white/78 dark:bg-slate-900/58 border border-slate-200/80 dark:border-slate-500/60 focus:outline-none focus:ring-2 focus:ring-sky-400 resize-y text-slate-950 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-200"
             />
             <button
               onClick={addNote}
@@ -129,7 +129,7 @@ export default function NotesPanel({
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: -30 }}
-                    className="glass p-5 rounded-2xl group border border-white/20 dark:border-slate-600/40 bg-white/90 dark:bg-slate-900/70"
+                    className="glass p-5 rounded-2xl group border border-white/20 dark:border-slate-600/40 bg-white/82 dark:bg-slate-900/62"
                   >
                     {editingId === note.id ? (
                       <div>
